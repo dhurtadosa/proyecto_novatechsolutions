@@ -33,5 +33,23 @@ def listar_productos():
         )
 
 
+def editar_producto():
+    id_producto = int(input("\nID del producto a editar: "))
+
+    for producto in productos:
+        if producto["id"] == id_producto:
+            producto["nombre"] = input("Nuevo nombre: ")
+            producto["precio"] = float(input("Nuevo precio: "))
+            producto["categoria"] = input("Nueva categoría: ")
+            producto["stock"] = int(input("Nuevo stock: "))
+
+            print("Producto actualizado correctamente.")
+            return
+
+    print("Producto no encontrado.")
+
+
 crear_producto()
+listar_productos()
+editar_producto()
 listar_productos()

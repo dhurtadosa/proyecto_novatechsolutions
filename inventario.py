@@ -49,7 +49,21 @@ def editar_producto():
     print("Producto no encontrado.")
 
 
+def eliminar_producto():
+    id_producto = int(input("\nID del producto a eliminar: "))
+
+    for producto in productos:
+        if producto["id"] == id_producto:
+            productos.remove(producto)
+            print("Producto eliminado correctamente.")
+            return
+
+    print("Producto no encontrado.")
+
+
 crear_producto()
 listar_productos()
 editar_producto()
+listar_productos()
+eliminar_producto()
 listar_productos()
